@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    container_name: beauty-cs-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: shop
+      PGUSER: postgres
+    volumes:
+      - ./chroma_shop:/app/chroma_shop          # 向量库挂进来，别打进镜像
+      - ./bge-reranker-v2-m3:/app/bge-reranker-v2-m3
+      - ./app.log:/app/app.log
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: beauty-cs-db
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PGPASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

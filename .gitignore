@@ -1,0 +1,9 @@
+.env
+__pycache__/
+chroma_shop/
+output/
+*.log
+bge-reranker-v2-m3/
+beauty_review_annotation/
+chroma_shop/
+*.bin

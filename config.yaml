@@ -1,0 +1,67 @@
+# 电商客服 AI 助手 —— 配置
+# 密码与密钥不放这里，走 .env（PGHOST/PGPASSWORD/DEEPSEEK_API_KEY 等）
+
+app:
+  name: beauty-cs-agent
+  version: 1.0.0
+  timezone: Asia/Shanghai
+
+data:
+  chroma_dir: ./chroma_shop
+  collection: products
+  demo_file: ./ecom_cs_synthetic/data.jsonl
+
+models:
+  device: auto          # auto / cpu / cuda
+  # 可用环境变量覆盖：EMBED_PATH / RERANK_PATH（换机器时不用改这份文件）
+  embed: D:/models/bge-base-zh-v1.5
+
+  rerank: ./bge-reranker-v2-m3
+  rerank_enabled: true
+
+retrieval:
+  top_k: 8
+  final_k: 3
+  distance_threshold: 0.72      # 超过就拒答
+  brand_scoped: true
+  batch_max: 1           # 实测：批处理在本项目无收益（瓶颈在 LLM），默认关
+  batch_window: 0.005    # 攒批窗口（秒）
+
+llm:
+  model: deepseek-chat
+  temperature: 0.3
+  timeout: 15
+  max_retries: 2
+
+agent:
+  window_turns: 6               # 窗口记忆保留轮数
+  session_lock: true
+
+guard:
+  redline:                      # 医疗类：直接转人工
+    - 治好
+    - 治愈
+    - 消炎
+    - 替代药
+    - 停药
+    - 处方
+    - 孕妇能用
+    - 哺乳期能用
+  out_domain:                   # 域外：直接挡
+    - 鸡腿
+    - 奶茶
+    - 外卖
+    - 衣服
+    - 鞋
+    - 手机
+    - 电脑
+
+service:
+  host: 0.0.0.0
+  port: 8000
+  webhook_timeout: 4.5
+  idempotency_ttl: 600
+
+eval:
+  testset: ./eval_set.json
+  output_dir: ./output

@@ -1,0 +1,180 @@
+========================================================
+Python 机考函数速查（按这两天的题整理）
+========================================================
+
+一、输入 / 输出
+--------------------------------------------------------
+import sys
+data = sys.stdin.read().split()        # 一次读完所有 token（字符串）
+nums = list(map(int, data))            # 转整数
+n, m = int(input()), int(input())      # 一行一个数时用 input()
+a, b = map(int, input().split())       # 一行多个数
+
+print(x)                               # 默认换行
+print(x, end=" ")                      # 不换行
+print(" ".join(map(str, arr)))         # 空格分隔输出数组
+print("\n".join(map(str, arr)))        # 每个一行
+
+注意：ACM 模式下 input() 不要带提示词，带字会混进输出。
+
+
+二、列表 / 切片
+--------------------------------------------------------
+a.sort()                    # 原地升序，返回 None
+sorted(a)                   # 返回新列表
+sorted(a, key=len)          # 按长度
+sorted(a, key=lambda x: -x) # 降序
+sorted(a, key=lambda x: (x[1], x[0]))   # 多关键字
+
+a[::-1]                     # 倒序
+a[1:3]                      # 下标 1、2（左闭右开）
+a[m-1:n:-1]                 # 从 m-1 往回，到 n+1（起点必须 > 终点）
+a[1:4] = [...]              # 切片赋值（长度可不同）
+
+a.append(x)   a.pop()   a.pop(0)   a.insert(i, x)
+a.index(x)    a.count(x)   x in a    len(a)
+min(a)  max(a)  sum(a)
+min(a, default=0)           # 空列表不报错
+
+a = [[0]*3 for _ in range(2)]   # 二维表（不能写成 [[0]*3]*2）
+max(max(row) for row in a)      # 嵌套列表的最大值
+
+
+三、字符串
+--------------------------------------------------------
+s.strip()        s.strip("[]")      s.replace("[", "")
+s.split()        " ".join(lst)      s.lower()  s.upper()  s.swapcase()
+s.startswith(p)  s.endswith(p)      s.find(p)  s.count(p)
+s.isdigit()  s.isalpha()  s.isalnum()  s.isspace()  s.isupper()  s.islower()
+s.isascii()
+ord(c)  chr(n)                      # 字符 ↔ 码值（'a'=97 'A'=65 '0'=48）
+"abc"[::-1]                         # 反转
+
+str.maketrans(src, dst)             # 建字符映射表
+s.translate(table)                  # 按表替换（加密/解密题）
+
+
+四、集合 / 字典
+--------------------------------------------------------
+s = set()        s.add(x)        s.update([1,2])     s.remove(x)  # 不存在报错
+s.discard(x)     # 不存在不报错
+x in s           # O(1)
+s & t   s | t   s - t               # 交、并、差
+sorted(s)                           # 集合转有序列表
+list(s)                             # 转列表（顺序不保证）
+
+d = {}           d[k] = v           d[k]            # 缺键报 KeyError
+d.get(k)         # 缺键返回 None
+d.get(k, 0)      # 缺键返回默认值
+k in d           d.pop(k, default)  d.items()  d.keys()  d.values()
+
+d.items() 排序： sorted(d.items(), key=lambda kv: kv[1])   # 按值
+Counter(a)                          # 计数，c[x] += 1 不会 KeyError
+Counter(a).most_common(3)           # 出现最多的几个
+defaultdict(int)                    # 缺键默认 0
+
+
+五、collections
+--------------------------------------------------------
+from collections import deque
+dq = deque()
+dq.append(x)  dq.appendleft(x)  dq.pop()  dq.popleft()
+dq[0]  dq[-1]                       # 看两端
+# 用途：滑动窗口 / BFS / 单调队列
+
+from collections import OrderedDict
+d = OrderedDict()
+d.move_to_end(k)                    # 挪到最后（LRU 用）
+d.move_to_end(k, last=False)        # 挪到最前
+d.popitem()                         # 删最后一个
+d.popitem(last=False)               # 删最前一个（LRU 淘汰）
+
+from collections import Counter, defaultdict
+
+
+六、堆 heapq（随时取最小）
+--------------------------------------------------------
+import heapq
+h = []
+heapq.heappush(h, x)          # 压入
+heapq.heappop(h)              # 弹出最小
+heapq.heapify(lst)            # 列表原地变堆
+heapq.heapreplace(h, x)       # 弹出最小 + 压入 x（最早结束的主持人换人）
+heapq.heappushpop(h, x)       # 压入 x + 弹出最小
+heapq.nlargest(3, lst)        # 最大的 3 个
+heapq.nsmallest(3, lst)       # 最小的 3 个
+# 要最大值 → 存负数；要 (值, 下标) → 存元组，自动按元组比较
+
+
+七、itertools（枚举利器）
+--------------------------------------------------------
+from itertools import permutations, combinations, product
+
+list(permutations([1,2,3]))          # 6 种排列（顺序不同算不同）
+list(combinations([1,2,3], 2))       # (1,2)(1,3)(2,3) 组合
+list(product([0,1], repeat=3))       # 000..111 所有组合（买不买枚举）
+list(product(A, B))                  # 笛卡尔积
+
+
+八、常用套路
+--------------------------------------------------------
+# 计数
+cnt = {}
+for x in arr:
+    cnt[x] = cnt.get(x, 0) + 1
+
+# 统计赢了几局
+sum(1 for x, y in zip(p, v) if x > y)
+
+# 前缀和
+P = [0]*(n+1)
+for i in range(1, n+1):
+    P[i] = P[i-1] + a[i-1]
+# 段和 = P[i] - P[x]
+
+# 二维表
+dp = [[INF]*(m+1) for _ in range(n+1)]
+
+# 无穷大（表示不可达）
+INF = float("inf")
+dp[0] = 0
+if dp[x] < INF: ...
+
+# 二分找位置
+import bisect
+bisect.bisect_left(P, target)     # 第一个 >= target 的下标
+bisect.bisect_right(P, target)    # 第一个 > target 的下标
+
+
+九、位运算
+--------------------------------------------------------
+x & (-x)            # 取出最低位的 1
+mask | (1 << k)     # 把第 k 位置 1
+(mask >> k) & 1     # 取第 k 位
+a ^ b               # 异或：相同为 0，不同为 1
+x ^= v              # 累异或（成对的数会抵消）
+x >> 1   x << 1     # 除 2 / 乘 2
+
+
+十、复杂度速查（n 决定算法）
+--------------------------------------------------------
+n ≤ 20        → 2^n 枚举
+n ≤ 100       → O(n^3)
+n ≤ 1000      → O(n^2)
+n ≤ 10^5      → O(n log n)
+n ≤ 10^6      → O(n)
+2 秒大约能跑 10^8 次简单运算
+
+
+十一、易错点
+--------------------------------------------------------
+· input() 不带提示词；print 不加多余文字（ACM 模式）
+· int("5.5") 报错，要 float 再转
+· round() 是银行家舍入（4.5→4），四舍五入用 int(x+0.5)
+· a is str 永远 False，判断类型用 isinstance(a, str)
+· i.isalpha 缺括号 → 永远是真
+· d[k] 缺键报 KeyError，用 d.get(k, 0)
+· 二维表不能用 [[0]*m]*n（共享引用）
+· 递归/列表共享：传新对象（kinds | {x}），别直接 append 全局
+· 集合遍历顺序不保证，要顺序先 sorted
+· 排序后原下标就丢了，需要下标就用哈希记录

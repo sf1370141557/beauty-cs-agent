@@ -1,0 +1,22 @@
+[
+  {"title": "美的 变频空调 1.5匹 KFR-35GW", "brand": "美的", "model": "KFR-35GW/N8XHC1", "specs": {"适用面积": "16-24㎡", "能效": "一级", "噪音": "20dB", "制冷量": "3500W"}, "warranty": "整机 6 年", "install": "含基础安装"},
+  {"title": "格力 空调 大1匹 挂机", "brand": "格力", "model": "KFR-26GW/NhAa1BAj", "specs": {"适用面积": "10-16㎡", "能效": "一级", "噪音": "18dB"}, "warranty": "整机 6 年", "install": "不含安装"},
+  {"title": "海尔 双门冰箱 465L", "brand": "海尔", "model": "BCD-465WGHTDE9S9", "specs": {"容积": "465L", "尺寸": "833×650×1810mm", "能效": "一级"}, "warranty": "整机 3 年，压缩机 10 年", "install": "送货上门"},
+  {"title": "西门子 洗衣机 10kg", "brand": "西门子", "model": "WG54A2X00W", "specs": {"容量": "10kg", "转速": "1400转", "能效": "一级"}, "warranty": "整机 3 年", "install": "含安装"},
+  {"title": "小天鹅 滚筒洗衣机 8kg", "brand": "小天鹅", "model": "TG80V20WDG5", "specs": {"容量": "8kg", "转速": "1400转"}, "warranty": "整机 3 年", "install": "含安装"},
+  {"title": "戴森 吹风机 HD08", "brand": "戴森", "model": "HD08", "specs": {"功率": "1600W", "重量": "660g", "配件": "5 个风嘴"}, "warranty": "2 年", "install": "无需安装"},
+  {"title": "小米 电视 65英寸 4K", "brand": "小米", "model": "L65MA-S", "specs": {"屏幕": "65英寸 4K", "内存": "2GB+32GB", "接口": "HDMI×3"}, "warranty": "整机 1 年，屏幕 3 年", "install": "含挂架安装"},
+  {"title": "海信 电视 55英寸 4K", "brand": "海信", "model": "55E3G", "specs": {"屏幕": "55英寸 4K", "内存": "1.5GB+8GB"}, "warranty": "整机 1 年", "install": "不含安装"},
+  {"title": "九阳 破壁机 1.75L", "brand": "九阳", "model": "Y88", "specs": {"容量": "1.75L", "功率": "1200W"}, "warranty": "2 年", "install": "无需安装"},
+  {"title": "苏泊尔 电饭煲 4L", "brand": "苏泊尔", "model": "CFXB40FC8353-75", "specs": {"容量": "4L", "功率": "750W"}, "warranty": "1 年", "install": "无需安装"},
+  {"title": "美的 电热水器 60L", "brand": "美的", "model": "F6021-JA1", "specs": {"容量": "60L", "功率": "2100W"}, "warranty": "整机 3 年，内胆 8 年", "install": "含安装"},
+  {"title": "林内 燃气热水器 16L", "brand": "林内", "model": "JSQ31-C05", "specs": {"容量": "16L", "类型": "强排式"}, "warranty": "3 年", "install": "含安装"},
+  {"title": "科沃斯 扫地机器人 T9", "brand": "科沃斯", "model": "DLX11-22", "specs": {"吸力": "3000Pa", "续航": "180min", "集尘": "自动"}, "warranty": "2 年", "install": "无需安装"},
+  {"title": "石头 扫地机器人 G10", "brand": "石头", "model": "G10", "specs": {"吸力": "2500Pa", "续航": "150min"}, "warranty": "1 年", "install": "无需安装"},
+  {"title": "飞利浦 电动牙刷 HX6730", "brand": "飞利浦", "model": "HX6730", "specs": {"模式": "3 种", "续航": "14 天"}, "warranty": "2 年", "install": "无需安装"},
+  {"title": "雅马哈 电子琴 P-45", "brand": "雅马哈", "model": "P-45", "specs": {"键数": "88", "音色": "10 种"}, "warranty": "1 年", "install": "无需安装"},
+  {"title": "联想 笔记本 小新 Pro 14", "brand": "联想", "model": "Pro14 2026", "specs": {}, "warranty": "2 年", "install": "无需安装"},
+  {"title": "惠普 打印机 136w", "brand": "惠普", "model": "136w", "specs": {"类型": "黑白激光", "功能": "打印/复印/扫描"}, "warranty": "1 年", "install": "含上门安装"},
+  {"title": "公牛 插线板 5位", "brand": "公牛", "model": "GN-B2053", "specs": {"位数": "5 位", "线长": "3m"}, "warranty": "1 年", "install": "无需安装"},
+  {"title": "TP-LINK 路由器 AX3000", "brand": "TP-LINK", "model": "XDR3010", "specs": {"速率": "3000M", "频段": "2.4G+5G"}, "warranty": "3 年", "install": "无需安装"}
+]
